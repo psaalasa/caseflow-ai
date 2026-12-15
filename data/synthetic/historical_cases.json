@@ -1,0 +1,215 @@
+[
+  {
+    "case_id": "HIS-2001",
+    "customer_id": "NXP-C001",
+    "case_type": "Subscription enquiry",
+    "complaint_summary": "Customer asked why an unchanged monthly plan renewed.",
+    "investigation_findings": "Subscription record confirmed an authorised monthly renewal at the unchanged price. Monthly unchanged-price renewal notice was not required. Usage was recorded after renewal.",
+    "evidence_reviewed": [
+      "Tier A: subscription record",
+      "Tier A: ledger entry",
+      "Tier A: usage log"
+    ],
+    "policy_references": [
+      "SUB-02.2",
+      "SUB-02.3",
+      "SUB-04.5"
+    ],
+    "resolution": "Information provided; no refund entitlement identified.",
+    "escalation_required": false,
+    "final_status": "Resolved – Information Provided"
+  },
+  {
+    "case_id": "HIS-2002",
+    "customer_id": "NXP-C002",
+    "case_type": "Duplicate charge",
+    "complaint_summary": "Customer reported two identical charges for one online order.",
+    "investigation_findings": "Two completed debits for the same merchant, amount, currency and payment method occurred six minutes apart. Merchant record confirmed one order.",
+    "evidence_reviewed": [
+      "Tier A: both ledger entries and timestamps",
+      "Tier A: payment method and checkout session",
+      "Tier B: merchant order record"
+    ],
+    "policy_references": [
+      "RFD-02.1",
+      "RFD-04.1",
+      "RFD-04.2",
+      "RFD-09.1"
+    ],
+    "resolution": "Second debit eligible for refund within agent authority, subject to human approval and all refund pre-checks.",
+    "escalation_required": false,
+    "final_status": "Resolved – Refund Issued"
+  },
+  {
+    "case_id": "HIS-2003",
+    "customer_id": "NXP-C003",
+    "case_type": "Failed transaction",
+    "complaint_summary": "Customer reported that money was taken despite a failed payment status.",
+    "investigation_findings": "Ledger showed Failed status, a debit entry and no reversal entry. The report was made more than five business days after the debit.",
+    "evidence_reviewed": [
+      "Tier A: ledger status",
+      "Tier A: debit and reversal entries",
+      "Tier A: transaction date"
+    ],
+    "policy_references": [
+      "RFD-02.1",
+      "RFD-02.2",
+      "RFD-05.1",
+      "RFD-05.2"
+    ],
+    "resolution": "NexaPay Error; refund to Original Payment Method eligible within agent authority, subject to human approval.",
+    "escalation_required": false,
+    "final_status": "Resolved – Refund Issued"
+  },
+  {
+    "case_id": "HIS-2004",
+    "customer_id": "NXP-C004",
+    "case_type": "Account security",
+    "complaint_summary": "Customer reported sharing a one-time code after a phishing message.",
+    "investigation_findings": "Customer passed Level 1 verification. SI-5 was recorded. Ordinary refund and account-change steps were stopped; a Precautionary Hold was applied after Level 1 passed and the case referred to the FST.",
+    "evidence_reviewed": [
+      "Tier A: verification record",
+      "Tier A: customer security report",
+      "Tier A: account security screen"
+    ],
+    "policy_references": [
+      "SEC-01.1",
+      "SEC-02",
+      "SEC-03",
+      "SEC-05.1",
+      "SEC-05.2",
+      "SEC-06"
+    ],
+    "resolution": "Security-led investigation; no refund or Provisional Credit decision made by Support.",
+    "escalation_required": true,
+    "final_status": "Escalated – Transferred"
+  },
+  {
+    "case_id": "HIS-2005",
+    "customer_id": "NXP-C005",
+    "case_type": "Annual subscription renewal",
+    "complaint_summary": "Customer disputed an annual plan renewal because no renewal notice was sent.",
+    "investigation_findings": "Notification log contained no required annual renewal notice. Customer reported within 30 calendar days. No Security Indicator or previous refund existed.",
+    "evidence_reviewed": [
+      "Tier A: subscription record",
+      "Tier A: notification log",
+      "Tier A: ledger entry"
+    ],
+    "policy_references": [
+      "SUB-02.3",
+      "SUB-04.1",
+      "SUB-04.3",
+      "RFD-02.1"
+    ],
+    "resolution": "Full refund eligible under the missing-notice condition; amount above Support Agent authority requires Senior Agent approval.",
+    "escalation_required": true,
+    "final_status": "Escalated – Awaiting Approval"
+  },
+  {
+    "case_id": "HIS-2006",
+    "customer_id": "NXP-C006",
+    "case_type": "Unexpected subscription renewal",
+    "complaint_summary": "Customer requested a refund after a monthly renewal and said they had not used the plan recently.",
+    "investigation_findings": "Renewal notice was present in the log; the customer reported 12 days after charge and usage was recorded after renewal. No cancellation request had been logged before the cut-off.",
+    "evidence_reviewed": [
+      "Tier A: notification log",
+      "Tier A: usage log",
+      "Tier A: subscription record",
+      "Tier A: ledger entry"
+    ],
+    "policy_references": [
+      "SUB-03.2",
+      "SUB-04.4",
+      "SUB-04.5",
+      "SUB-06.1"
+    ],
+    "resolution": "Not eligible for a policy refund under the stated facts; cancellation offered and review route explained.",
+    "escalation_required": false,
+    "final_status": "Resolved – Information Provided"
+  },
+  {
+    "case_id": "HIS-2007",
+    "customer_id": "NXP-C007",
+    "case_type": "Unrecognised transaction",
+    "complaint_summary": "Customer disputed a completed transaction from a merchant they did not recognise.",
+    "investigation_findings": "No Security Indicator was found. The customer passed Level 2 verification. Merchant response was outstanding; case remained open and a Dispute Hold prevented a duplicate refund.",
+    "evidence_reviewed": [
+      "Tier A: ledger entry",
+      "Tier A: security screen",
+      "Tier A: account activity log",
+      "Tier A: linked merchant history"
+    ],
+    "policy_references": [
+      "DSP-01.2",
+      "DSP-02.1",
+      "DSP-02.4",
+      "DSP-02.5",
+      "DSP-05.1",
+      "DSP-06.1"
+    ],
+    "resolution": "Referred to Disputes Team after evidence package completion; no final outcome recorded in historical record.",
+    "escalation_required": true,
+    "final_status": "Escalated – Transferred"
+  },
+  {
+    "case_id": "HIS-2008",
+    "customer_id": "NXP-C008",
+    "case_type": "Possible duplicate",
+    "complaint_summary": "Customer reported two similar charges separated by more than ten minutes.",
+    "investigation_findings": "Two completed transactions for the same amount and merchant occurred 42 minutes apart using different checkout sessions. Merchant order records were requested but not yet received.",
+    "evidence_reviewed": [
+      "Tier A: both transaction records",
+      "Tier A: timestamps and checkout session IDs"
+    ],
+    "policy_references": [
+      "RFD-04.1",
+      "RFD-04.2",
+      "DSP-03.1",
+      "DSP-03.2"
+    ],
+    "resolution": "No duplicate refund approved pending merchant evidence; case remained under investigation.",
+    "escalation_required": false,
+    "final_status": "Awaiting Evidence"
+  },
+  {
+    "case_id": "HIS-2009",
+    "customer_id": "NXP-C009",
+    "case_type": "Pending authorisation",
+    "complaint_summary": "Customer believed a card authorisation was a completed charge.",
+    "investigation_findings": "Ledger showed Pending status, no Completed transaction and no settled debit entry.",
+    "evidence_reviewed": [
+      "Tier A: authorisation record",
+      "Tier A: ledger status"
+    ],
+    "policy_references": [
+      "RFD-05.1",
+      "RFD-05.3",
+      "DSP-02.3"
+    ],
+    "resolution": "Explained that a pending authorisation is not a charge and is not refundable; no dispute opened.",
+    "escalation_required": false,
+    "final_status": "Resolved – Information Provided"
+  },
+  {
+    "case_id": "HIS-2010",
+    "customer_id": "NXP-C010",
+    "case_type": "Chargeback",
+    "complaint_summary": "Customer's card issuer initiated a chargeback and NexaPay received a Chargeback Notice.",
+    "investigation_findings": "Chargeback Notice and response deadline were recorded. Dispute Hold applied; case passed to Disputes Team within one business day.",
+    "evidence_reviewed": [
+      "Tier A: Chargeback Notice reference and deadline",
+      "Tier A: transaction ledger",
+      "Tier A: Dispute Hold marker"
+    ],
+    "policy_references": [
+      "DSP-01.2",
+      "DSP-04.2",
+      "DSP-04.4",
+      "DSP-04.5",
+      "DSP-06.2"
+    ],
+    "resolution": "Disputes Team owns the issuer response; no separate refund permitted while chargeback is active.",
+    "escalation_required": true,
+    "final_status": "Escalated – Transferred"
+  }
+]

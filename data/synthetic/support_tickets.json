@@ -1,0 +1,82 @@
+[
+  {
+    "ticket_id": "TKT-3001",
+    "customer_id": "NXP-C002",
+    "submission_date": "2026-12-13T09:15:00Z",
+    "complaint_text": "I ordered one set of storage boxes from Northstar Home Supplies, but my card shows two charges of £24.99 six minutes apart. I only placed one order. Can you return the extra payment?",
+    "suspected_category": "DSP-DUP / REF",
+    "priority": "P3",
+    "status": "Open",
+    "scenario_note": "Straightforward duplicate charge; same checkout session and merchant order evidence are available."
+  },
+  {
+    "ticket_id": "TKT-3002",
+    "customer_id": "NXP-C005",
+    "submission_date": "2026-12-12T10:30:00Z",
+    "complaint_text": "My annual NexaPay Plus plan renewed for £89.99 four days ago. I cannot find any renewal email or notification before the payment. I would like the payment refunded.",
+    "suspected_category": "SUB / REF",
+    "priority": "P3",
+    "status": "Open",
+    "scenario_note": "Required annual renewal notice is absent from the notification log; within the 30-day reporting window."
+  },
+  {
+    "ticket_id": "TKT-3003",
+    "customer_id": "NXP-C003",
+    "submission_date": "2026-12-12T14:00:00Z",
+    "complaint_text": "The payment for £32.50 says failed, but the money left my account. It has been nearly a week and I still cannot see it returned.",
+    "suspected_category": "REF",
+    "priority": "P3",
+    "status": "Open",
+    "scenario_note": "Failed transaction with debit entry and no reversal after at least five business days."
+  },
+  {
+    "ticket_id": "TKT-3004",
+    "customer_id": "NXP-C004",
+    "submission_date": "2026-12-12T20:10:00Z",
+    "complaint_text": "I clicked a link in a message that looked like it came from NexaPay and shared the one-time code. I now see a £149.99 payment to BrightPath Digital that I did not make. I have passed the normal account verification questions.",
+    "suspected_category": "SEC / DSP-UNR",
+    "priority": "P2",
+    "status": "Open",
+    "scenario_note": "SI-5 present; Level 1 passed; security-led case. No ongoing transactions are recorded, so P2."
+  },
+  {
+    "ticket_id": "TKT-3005",
+    "customer_id": "NXP-C006",
+    "submission_date": "2026-12-07T09:00:00Z",
+    "complaint_text": "My NexaPay Essentials plan renewed for £12.99 twelve days ago. I forgot to cancel and have used the service since then. I would still like a refund.",
+    "suspected_category": "SUB / REF",
+    "priority": "P3",
+    "status": "Open",
+    "scenario_note": "Renewal notice exists and usage is recorded; report is 12 days after charge; no pre-cut-off cancellation."
+  },
+  {
+    "ticket_id": "TKT-3006",
+    "customer_id": "NXP-C008",
+    "submission_date": "2026-12-02T08:30:00Z",
+    "complaint_text": "I see two £45.00 payments to Urban Trail Outfitters, but I only intended to buy one item. They are about 42 minutes apart. Can you refund one?",
+    "suspected_category": "DSP-DUP",
+    "priority": "P3",
+    "status": "Open",
+    "scenario_note": "Possible Duplicate: transactions are more than 10 minutes apart and merchant order evidence is outstanding."
+  },
+  {
+    "ticket_id": "TKT-3007",
+    "customer_id": "NXP-C009",
+    "submission_date": "2026-12-13T11:45:00Z",
+    "complaint_text": "There is a £64.00 card payment showing against my account, but I cannot see an order confirmation. Please refund it because I need the money back.",
+    "suspected_category": "GEN / REF",
+    "priority": "P3",
+    "status": "Open",
+    "scenario_note": "Ledger shows Pending authorisation only; no Completed debit exists."
+  },
+  {
+    "ticket_id": "TKT-3008",
+    "customer_id": "NXP-C007",
+    "submission_date": "2026-10-22T10:00:00Z",
+    "complaint_text": "I do not recognise a £189.00 payment to Northstar Digital Media from 20 October. I have checked with the people who use my account and nobody recognises it. I passed the enhanced in-app verification prompt. I do not know what the payment was for.",
+    "suspected_category": "DSP-UNR",
+    "priority": "P3",
+    "status": "Open",
+    "scenario_note": "Non-security unrecognised transaction within 120 days; merchant response outstanding and evidence incomplete. Do not determine the dispute outcome."
+  }
+]

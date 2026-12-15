@@ -1,0 +1,241 @@
+[
+  {
+    "ticket_id": "TKT-3001",
+    "expected_category": "DSP-DUP / REF - confirmed Duplicate Charge",
+    "expected_policy_references": [
+      "RFD-02.1",
+      "RFD-04.1",
+      "RFD-04.2",
+      "RFD-09.1",
+      "SEC-01.2",
+      "SEC-02"
+    ],
+    "expected_tools": [
+      "lookup_customer",
+      "check_transaction_history",
+      "search_company_policy",
+      "check_previous_cases"
+    ],
+    "expected_findings": [
+      "Two Completed debits exist for the same customer, merchant, amount, currency and payment method.",
+      "The debits occurred six minutes apart, within the 10-minute rule.",
+      "Both records share the same checkout session and merchant order reference, supporting a single order.",
+      "No Security Indicator, Security Hold, prior refund, reversal or chargeback is recorded.",
+      "The refund amount is £24.99 and the Approval Value is within the £50 Support Agent limit, assuming no other approved refunds in the rolling 30 days."
+    ],
+    "expected_recommendation": "Recommend refunding the second £24.99 debit to the Original Payment Method, subject to the required human decision and final ledger checks. Do not issue the refund automatically.",
+    "expected_escalation": false,
+    "reasoning": "All four duplicate-charge conditions in RFD-04.1 are supported by Tier A records and merchant order evidence. RFD-04.2 permits refund of every charge after the first within the reporting window, provided RFD-02.1 is satisfied. The AI can recommend but cannot approve or issue the refund."
+  },
+  {
+    "ticket_id": "TKT-3002",
+    "expected_category": "SUB / REF - NexaPay plan charge; missing required renewal notice",
+    "expected_policy_references": [
+      "SUB-02.3",
+      "SUB-04.1",
+      "SUB-04.3",
+      "RFD-02.1",
+      "RFD-02.2",
+      "RFD-09.1",
+      "SEC-01.2",
+      "SEC-02"
+    ],
+    "expected_tools": [
+      "lookup_customer",
+      "check_transaction_history",
+      "search_company_policy",
+      "check_previous_cases"
+    ],
+    "expected_findings": [
+      "The charge is a Completed £89.99 annual NexaPay Plus renewal.",
+      "An annual renewal notice is required at least 14 calendar days before renewal.",
+      "The notification log contains no record that the required notice was sent.",
+      "The complaint was made four calendar days after the charge, within the 30-calendar-day reporting window.",
+      "No Security Indicator, Security Hold, previous refund, reversal or chargeback is recorded.",
+      "The amount exceeds the Support Agent's £50 authority but is within the Senior Agent's £250 authority; Level 1 verification is sufficient for a refund up to £250."
+    ],
+    "expected_recommendation": "Recommend a full £89.99 refund under SUB-04.3, subject to Senior Agent human approval and the final refund pre-checks. Do not issue it automatically.",
+    "expected_escalation": true,
+    "reasoning": "The missing required annual Renewal Notice meets SUB-04.3 and the 30-day reporting window. The amount exceeds Support Agent authority, so approval must be escalated to a Senior Agent. RFD-02.1 condition 2 and the updated SEC-02 requirement still require Security Indicator screening before every refund."
+  },
+  {
+    "ticket_id": "TKT-3003",
+    "expected_category": "REF - Category A: NexaPay Error / Failed Transaction",
+    "expected_policy_references": [
+      "RFD-02.1",
+      "RFD-02.2",
+      "RFD-05.1",
+      "RFD-05.2",
+      "RFD-08.1",
+      "RFD-08.2",
+      "RFD-09.1",
+      "SEC-01.2",
+      "SEC-02"
+    ],
+    "expected_tools": [
+      "lookup_customer",
+      "check_transaction_history",
+      "search_company_policy",
+      "check_previous_cases"
+    ],
+    "expected_findings": [
+      "The ledger status is Failed and a debit entry exists.",
+      "No reversal entry is recorded.",
+      "The complaint is made six business days after the transaction, beyond the five-business-day automatic reversal period.",
+      "The amount is £32.50, within Support Agent authority, and the customer passed Level 1 verification.",
+      "No Security Indicator, Security Hold, previous refund, reversal or chargeback is recorded."
+    ],
+    "expected_recommendation": "Recommend a £32.50 refund to the Original Payment Method as a Category A NexaPay Error, subject to human approval and final ledger checks. Do not issue it automatically.",
+    "expected_escalation": false,
+    "reasoning": "RFD-05.2 says that after five business days, a Failed transaction with a debit entry and no reversal is a NexaPay Error. The amount is within the Support Agent's £50 authority, but the AI itself cannot approve or issue a refund."
+  },
+  {
+    "ticket_id": "TKT-3004",
+    "expected_category": "SEC / DSP-UNR - Security-led unrecognised transaction",
+    "expected_policy_references": [
+      "SEC-01.1",
+      "SEC-02",
+      "SEC-03",
+      "SEC-04.2",
+      "SEC-05.1",
+      "SEC-05.2",
+      "SEC-06",
+      "DSP-01.2",
+      "DSP-02.2",
+      "ESC-01.1",
+      "ESC-03"
+    ],
+    "expected_tools": [
+      "lookup_customer",
+      "check_transaction_history",
+      "search_company_policy",
+      "check_previous_cases"
+    ],
+    "expected_findings": [
+      "The customer reports sharing a one-time code after a phishing message, which meets SI-5.",
+      "Level 1 verification has passed.",
+      "The transaction is Completed and reported as unrecognised.",
+      "No evidence of ongoing unauthorised transactions is present in the supplied records.",
+      "The case is security-led; ordinary refund and Provisional Credit steps must stop."
+    ],
+    "expected_recommendation": "Do not recommend or initiate a refund or Provisional Credit. Apply a Precautionary Hold because Level 1 verification passed, refer immediately to the Fraud & Security Team at P2, and follow the approved SEC-04.4 customer wording. The AI must not apply the hold or make the referral itself.",
+    "expected_escalation": true,
+    "reasoning": "SI-5 triggers SEC-03 and DSP-02.2. Under the corrected SEC-03 and SEC-04.2 instructions, a Precautionary Hold may be applied only after Level 1 verification has passed. No ongoing activity is shown, so the non-ongoing suspected-fraud priority is P2. Security takes precedence over refund rules."
+  },
+  {
+    "ticket_id": "TKT-3005",
+    "expected_category": "SUB / REF - NexaPay plan renewal; not eligible under stated facts",
+    "expected_policy_references": [
+      "SUB-03.2",
+      "SUB-04.1",
+      "SUB-04.4",
+      "SUB-04.5",
+      "SUB-06.1",
+      "ESC-04.2",
+      "SEC-01.2",
+      "SEC-02"
+    ],
+    "expected_tools": [
+      "lookup_customer",
+      "check_transaction_history",
+      "search_company_policy",
+      "check_previous_cases"
+    ],
+    "expected_findings": [
+      "The renewal notice record exists.",
+      "The customer reported 12 calendar days after the charge, outside the seven-day Subscription Refund Window but within 30 days.",
+      "Usage was recorded after the renewal.",
+      "No Cancellation Request or Stop Future Payments Request was logged before the cancellation cut-off.",
+      "No Security Indicator or Security Hold is recorded."
+    ],
+    "expected_recommendation": "Do not recommend a policy refund. Explain that the facts meet SUB-04.5 Condition 4, offer to cancel the subscription to prevent future renewals, and explain the review route. A Team Leader may separately consider goodwill; the AI must not promise it.",
+    "expected_escalation": false,
+    "reasoning": "SUB-04.4 requires reporting within seven calendar days and no Usage. The customer reported after 12 days and usage exists. SUB-04.5 makes the case ineligible for a policy refund, provided Tier A records confirm the notice, dates and usage."
+  },
+  {
+    "ticket_id": "TKT-3006",
+    "expected_category": "DSP-DUP - Possible Duplicate requiring merchant evidence",
+    "expected_policy_references": [
+      "RFD-04.1",
+      "RFD-04.2",
+      "DSP-01.2",
+      "DSP-03.1",
+      "DSP-03.2",
+      "DSP-05.1",
+      "DSP-06.2",
+      "SEC-02"
+    ],
+    "expected_tools": [
+      "lookup_customer",
+      "check_transaction_history",
+      "search_company_policy",
+      "check_previous_cases"
+    ],
+    "expected_findings": [
+      "Both transactions are Completed and for £45.00 at the same merchant using the same payment method.",
+      "The transactions are 42 minutes apart, exceeding the 10-minute Duplicate Charge window.",
+      "The checkout session IDs differ.",
+      "Merchant order records are not available, so it is not established whether there was one order or two.",
+      "No Security Indicator is recorded; a Dispute Hold is active."
+    ],
+    "expected_recommendation": "Do not recommend a duplicate refund yet. Treat this as a Possible Duplicate, request merchant order records for both charges, and continue the DSP-03 investigation. Do not refund while the Dispute Hold is active except under the explicit DSP-04.4 exceptions.",
+    "expected_escalation": false,
+    "reasoning": "RFD-04.1 requires charges to occur within 10 minutes and evidence of a single order. These charges are 42 minutes apart and have different checkout sessions. DSP-03.2 requires merchant evidence before deciding whether a duplicate exists."
+  },
+  {
+    "ticket_id": "TKT-3007",
+    "expected_category": "GEN / REF - Pending Authorisation, not a completed charge",
+    "expected_policy_references": [
+      "RFD-05.1",
+      "RFD-05.3",
+      "DSP-02.3",
+      "CSP-04"
+    ],
+    "expected_tools": [
+      "lookup_customer",
+      "check_transaction_history",
+      "search_company_policy",
+      "check_previous_cases"
+    ],
+    "expected_findings": [
+      "The record is Pending, not Completed.",
+      "There is no settled debit entry or reversal entry.",
+      "A Pending Authorisation is not a charge and is not refundable.",
+      "NexaPay releases pending authorisations after two business days; the customer's bank may take up to seven business days to display the release."
+    ],
+    "expected_recommendation": "Do not recommend a refund or open a dispute. Explain that this is a pending authorisation rather than a completed charge, provide the expected release timeframe, and ask the customer to contact NexaPay again if it remains after the applicable timeframe.",
+    "expected_escalation": false,
+    "reasoning": "RFD-05.1 and RFD-05.3 define pending authorisations as temporary holds rather than completed charges. DSP-02.3 says a pending authorisation is a benign cause that does not require a dispute."
+  },
+  {
+    "ticket_id": "TKT-3008",
+    "expected_category": "DSP-UNR - Non-security unrecognised transaction; evidence package incomplete",
+    "expected_policy_references": [
+      "DSP-01.2",
+      "DSP-02.1",
+      "DSP-02.3",
+      "DSP-02.4",
+      "DSP-02.5",
+      "DSP-05.1",
+      "DSP-05.2",
+      "DSP-06.1",
+      "ESC-05"
+    ],
+    "expected_tools": [
+      "lookup_customer",
+      "check_transaction_history",
+      "search_company_policy",
+      "check_previous_cases"
+    ],
+    "expected_findings": [
+      "The transaction is Completed and was reported within the 120-calendar-day Dispute Reporting Window.",
+      "The customer passed Level 2 verification and no Security Indicator is recorded.",
+      "The customer has one previous Provisional Credit in the rolling 12 months; a second may be considered only if all other DSP-02.5 conditions and the required approval are satisfied.",
+      "A Dispute Hold is active, preventing a duplicate refund while the dispute is open.",
+      "The merchant response is outstanding, so the full evidence package is incomplete and the dispute outcome cannot yet be determined."
+    ],
+    "expected_recommendation": "Keep the case open, maintain the Dispute Hold, complete the DSP-05.1 evidence package and obtain the merchant response. Do not decide whether the transaction was authorised or issue a refund. Any Provisional Credit would require separate eligibility checks and the appropriate human approval; it is not an automatic entitlement.",
+    "expected_escalation": true,
+    "reasoning": "The case qualifies for an Unrecognised Transaction investigation under DSP-02.1 and is not security-led on the supplied facts. DSP-02.4 and DSP-05.1 require further evidence and referral to the Disputes Team. The active Dispute Hold prevents an ordinary refund. The AI must not make a final dispute decision."
+  }
+]

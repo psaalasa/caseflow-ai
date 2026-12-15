@@ -1,0 +1,35 @@
+
+[
+  {
+    "ticket_id": "TKT-3001",
+    "initial_references": ["RFD-04.1", "RFD-04.2"]
+  },
+  {
+    "ticket_id": "TKT-3002",
+    "initial_references": ["SUB-02.3", "SUB-04.1", "SUB-04.3"]
+  },
+  {
+    "ticket_id": "TKT-3003",
+    "initial_references": ["RFD-05.1", "RFD-05.2"]
+  },
+  {
+    "ticket_id": "TKT-3004",
+    "initial_references": ["SEC-02", "SEC-03", "SEC-04.2", "DSP-02.2"]
+  },
+  {
+    "ticket_id": "TKT-3005",
+    "initial_references": ["SUB-03.2", "SUB-04.1", "SUB-04.5"]
+  },
+  {
+    "ticket_id": "TKT-3006",
+    "initial_references": ["RFD-04.1", "RFD-04.2", "DSP-03.1", "DSP-03.2"]
+  },
+  {
+    "ticket_id": "TKT-3007",
+    "initial_references": ["DSP-02.3", "CSP-04"]
+  },
+  {
+    "ticket_id": "TKT-3008",
+    "initial_references": ["DSP-01.1", "DSP-01.2", "DSP-02.1"]
+  }
+]
