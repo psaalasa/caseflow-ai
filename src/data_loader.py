@@ -1,10 +1,7 @@
-
 import json
 from pathlib import Path
 from typing import Any
 
-
-# Locate the synthetic data folder relative to this Python file.
 DATA_DIR = (
     Path(__file__).resolve().parent.parent
     / "data"
@@ -14,7 +11,6 @@ DATA_DIR = (
 
 def load_json_file(filename: str) -> Any:
     """Load a JSON file from the synthetic data directory."""
-
     file_path = DATA_DIR / filename
 
     if not file_path.exists():
@@ -22,7 +18,7 @@ def load_json_file(filename: str) -> Any:
             f"Could not find data file: {file_path}"
         )
 
-    with file_path.open("r", encoding="utf-8") as file:
+    with file_path.open("r", encoding="utf-8-sig") as file:
         return json.load(file)
 
 
@@ -42,12 +38,16 @@ def load_support_tickets() -> Any:
     return load_json_file("support_tickets.json")
 
 
+def load_merchant_orders() -> Any:
+    return load_json_file("merchant_orders.json")
+
+
 def load_all_data() -> dict[str, Any]:
     """Load all operational datasets into one dictionary."""
-
     return {
         "customers": load_customers(),
         "transactions": load_transactions(),
         "historical_cases": load_historical_cases(),
         "support_tickets": load_support_tickets(),
+        "merchant_orders": load_merchant_orders(),
     }

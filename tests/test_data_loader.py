@@ -3,6 +3,7 @@ from src.data_loader import (
     load_customers,
     load_transactions,
     load_historical_cases,
+    load_merchant_orders,
     load_support_tickets,
     load_all_data,
 )
@@ -29,6 +30,13 @@ def test_load_historical_cases():
     print(f"Loaded {len(cases)} historical cases")
 
 
+def test_load_merchant_orders():
+    orders = load_merchant_orders()
+
+    assert len(orders) > 0
+    assert orders[0]["evidence_id"] == "MER-EVD-4001"
+
+
 def test_load_support_tickets():
     tickets = load_support_tickets()
 
@@ -42,4 +50,5 @@ def test_load_all_data():
     assert "customers" in data
     assert "transactions" in data
     assert "historical_cases" in data
+    assert "merchant_orders" in data
     assert "support_tickets" in data

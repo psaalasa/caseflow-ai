@@ -1,0 +1,29 @@
+[
+  {
+    "evidence_id": "MER-EVD-4001",
+    "merchant_response_id": "MRR-5001",
+    "customer_id": "NXP-C002",
+    "merchant": "Northstar Home Supplies",
+    "merchant_order_reference": "ORD-7781",
+    "linked_transaction_ids": [
+      "TXN-1002",
+      "TXN-1003"
+    ],
+    "order_total": 24.99,
+    "currency": "GBP",
+    "items": [
+      {
+        "item_reference": "NSH-STORAGE-BOX-SET",
+        "description": "Storage box set",
+        "quantity": 1,
+        "unit_price": 24.99
+      }
+    ],
+    "fulfilment_status": "Delivered",
+    "merchant_response_status": "Received",
+    "evidence_source": "Merchant order response",
+    "received_at": "2026-12-13T11:30:00Z",
+    "verification_status": "Verified",
+    "verification_method": "Merchant order reference and transaction linkage checked against NexaPay ledger records"
+  }
+]

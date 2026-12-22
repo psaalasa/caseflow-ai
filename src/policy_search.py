@@ -26,13 +26,17 @@ def get_policy_collection():
 
 
 def search_policy(query: str, n_results: int = 5) -> list[dict]:
-    """Search NexaPay policies and return unique policy sections."""
+    """Search NexaPay policies semantically and return unique sections."""
 
     if not query or not query.strip():
         raise ValueError("Search query cannot be empty.")
 
-    if n_results < 1:
-        raise ValueError("n_results must be at least 1.")
+    if (
+        not isinstance(n_results, int)
+        or isinstance(n_results, bool)
+        or n_results < 1
+    ):
+        raise ValueError("n_results must be a positive integer.")
 
     collection = get_policy_collection()
 
@@ -66,7 +70,7 @@ def search_policy(query: str, n_results: int = 5) -> list[dict]:
         metadata = results["metadatas"][0][index]
         section_id = metadata.get("section_id")
 
-        if section_id in seen_sections:
+        if not section_id or section_id in seen_sections:
             continue
 
         seen_sections.add(section_id)
@@ -82,6 +86,77 @@ def search_policy(query: str, n_results: int = 5) -> list[dict]:
             break
 
     return matches
+
+
+def get_policy_section(section_id: str) -> dict | None:
+    """
+    Retrieve an entire policy section using its exact metadata ID.
+
+    Unlike semantic search, this does not depend on embedding similarity
+    or result ranking. All chunks belonging to the requested section
+    are retrieved and combined in their original order.
+    """
+
+    if not isinstance(section_id, str) or not section_id.strip():
+        raise ValueError("section_id cannot be empty.")
+
+    section_id = section_id.strip()
+
+    collection = get_policy_collection()
+
+    results = collection.get(
+        where={"section_id": section_id},
+        include=[
+            "documents",
+            "metadatas",
+        ],
+    )
+
+    chunk_ids = results.get("ids") or []
+
+    if not chunk_ids:
+        return None
+
+    documents = results.get("documents") or []
+    metadatas = results.get("metadatas") or []
+
+    chunks = []
+
+    for index, chunk_id in enumerate(chunk_ids):
+        metadata = metadatas[index] or {}
+        content = documents[index]
+
+        if not content:
+            continue
+
+        chunks.append({
+            "chunk_id": chunk_id,
+            "content": content,
+            "metadata": metadata,
+        })
+
+    if not chunks:
+        return None
+
+    chunks.sort(
+        key=lambda chunk: chunk["metadata"].get("chunk_index", 0)
+    )
+
+    first_metadata = chunks[0]["metadata"]
+
+    return {
+        "chunk_id": ",".join(
+            chunk["chunk_id"] for chunk in chunks
+        ),
+        "chunk_ids": [
+            chunk["chunk_id"] for chunk in chunks
+        ],
+        "content": "\n\n".join(
+            chunk["content"] for chunk in chunks
+        ),
+        "metadata": first_metadata,
+        "distance": None,
+    }
 
 
 if __name__ == "__main__":
@@ -101,3 +176,14 @@ if __name__ == "__main__":
         print(f"Title: {result['metadata']['section_title']}")
         print(f"Distance: {result['distance']:.4f}")
         print(f"Content:\n{result['content']}")
+
+    print("\nExact section lookup test:")
+
+    exact_result = get_policy_section("SUB-04.5")
+
+    if exact_result:
+        print("Found:", exact_result["metadata"]["section_id"])
+        print("Chunks:", len(exact_result["chunk_ids"]))
+        print("Content:\n", exact_result["content"])
+    else:
+        print("SUB-04.5 was not found.")
