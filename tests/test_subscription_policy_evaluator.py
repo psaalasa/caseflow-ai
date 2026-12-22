@@ -66,6 +66,7 @@ def test_monthly_renewal_with_usage_is_not_eligible():
     assert result.approval_eligible is False
     assert result.refundable_transaction_ids == []
     assert result.proposed_refund_amount_gbp is None
+    assert result.required_approver == "Support Agent"
 
     assert any(
         check.rule_id == "SUB-04.5"
