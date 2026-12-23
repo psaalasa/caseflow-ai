@@ -1,80 +1,74 @@
 # Caseflow AI
 
-**An AI-powered customer support investigation system built with Python, RAG and LLMs.**
+**A customer support investigation system built with Python, RAG and LLMs.**
 
-Caseflow AI explores how AI can support real business processes beyond conventional chatbot interactions.
+Caseflow AI is a project based around a fictional payments company, NexaPay. It investigates customer support tickets involving payments, refunds, subscriptions and account security.
 
-Built around a fictional payments company, NexaPay, the system helps customer support analysts investigate issues involving payments, refunds, subscriptions and account security.
+When an analyst selects a ticket, the system retrieves the relevant customer and transaction records, searches the company's policy documents and runs the applicable policy checks. An LLM then uses the investigation context to produce a structured report containing supporting evidence, policy references and recommended next steps.
 
-When a support ticket is submitted, Caseflow AI retrieves relevant customer and transaction information, evaluates applicable company policies, and uses that evidence to generate a structured investigation report with supporting references and recommended next steps.
-
-A key design principle is that the LLM does not independently determine policy outcomes. Deterministic evaluators establish the applicable policy result, while the LLM generates supporting investigation content. The final response is validated to ensure it remains consistent with the deterministic evaluation.
+One of the main design decisions was to keep policy evaluation separate from LLM-generated content. Deterministic evaluators establish the policy outcome, while the LLM helps explain the investigation. The generated response is validated and checked against the evaluation results before it is returned.
 
 ## How it works
 
-The investigation workflow is:
+An investigation follows this process:
 
-1. A customer support analyst selects a support ticket.
-2. The investigation engine retrieves the relevant customer, transaction and historical case information.
-3. Deterministic policy evaluators assess applicable conditions for duplicate-charge and subscription-billing investigations.
-4. Relevant sections are retrieved from internal policy documents using Retrieval-Augmented Generation (RAG).
-5. For applicable subscription investigations, the system can also retrieve exact policy sections using their identifiers.
-6. An LLM analyses the available investigation context and generates a structured report.
-7. The generated response is validated against the expected structure, evidence references and policy citations.
-8. The deterministic evaluation is reapplied as authoritative to prevent the generated response from contradicting the policy outcome.
+1. An analyst selects a customer support ticket.
+2. The investigation engine retrieves the relevant customer, transaction and historical case records.
+3. Deterministic evaluators assess the applicable duplicate-charge or subscription-billing policies.
+4. The system searches the internal policy documents using semantic retrieval.
+5. For applicable subscription investigations, exact policy sections can also be retrieved using their section identifiers.
+6. The retrieved information and investigation records are passed to the LLM, which generates a structured report.
+7. The response is checked for valid structure, supporting evidence and policy references.
+8. The deterministic evaluation is reapplied as authoritative to prevent the generated response from contradicting the policy result.
 
-The resulting report presents the investigation outcome, supporting evidence, relevant policy references and recommended next steps. Human review remains part of the process, particularly for sensitive financial and security-related decisions.
+The final report includes the investigation summary, relevant evidence, policy checks and recommended next steps. Where a financial decision requires authorisation, the system identifies the required approval rather than treating a recommendation as an approved action.
 
 ## Tech stack
 
-- **Python** – Core application and investigation logic
+- **Python** – Application and investigation logic
 - **FastAPI** – Backend API
-- **Streamlit** – Interactive investigation dashboard
+- **Streamlit** – Investigation dashboard
 - **Groq** – LLM inference
-- **Sentence Transformers** – Generating text embeddings
-- **ChromaDB** – Persistent policy document storage and retrieval
-- **Pydantic** – Data validation and structured outputs
+- **Sentence Transformers** – Text embeddings
+- **ChromaDB** – Persistent vector storage and policy retrieval
+- **Pydantic** – Data validation and structured response models
 - **Pytest** – Automated testing
-- **Docker Compose** – Containerisation and application deployment
+- **Docker Compose** – Containerisation and deployment
 
-## Current progress
+## Implementation
 
-The core investigation system has been implemented, including the retrieval pipeline, deterministic policy evaluators, LLM integration, backend API and interactive dashboard.
+The project uses six internal policy documents and synthetic customer, transaction, historical case and support ticket datasets.
 
-The project uses a fictional company knowledge base and structured synthetic customer, transaction and support datasets to demonstrate how policy-driven investigations can be supported by AI.
+The main components include:
 
-**Completed:**
-- Created six internal policy documents covering refunds, subscriptions, payment disputes, customer support, escalation and account security.
-- Built a document parsing and chunking pipeline.
-- Generated embeddings and stored policy chunks in ChromaDB.
-- Implemented semantic policy search, duplicate-section filtering and exact policy-section lookup.
-- Created synthetic customer, transaction, historical case, merchant order and support ticket datasets.
-- Implemented deterministic evaluators for duplicate-charge and subscription-billing investigations.
-- Integrated Groq for LLM-generated investigation reports.
-- Added response structure, evidence and policy-reference validation.
-- Built a FastAPI backend with health checks and investigation endpoints.
-- Developed a Streamlit dashboard for reviewing investigation results.
-- Created a retrieval evaluation framework using a golden dataset.
-- Added automated tests covering the core application components.
-- Containerised the API and dashboard using Docker Compose.
+- **Policy retrieval:** Markdown policies are parsed into sections, split into smaller chunks, embedded and stored in ChromaDB. The retrieval pipeline supports semantic search, duplicate-section filtering and exact section lookup.
+- **Policy evaluation:** Separate deterministic evaluators handle duplicate-charge and subscription-billing investigations. They assess the relevant conditions and produce structured results.
+- **LLM integration:** Groq is used to generate investigation reports from the retrieved records, policy information and evaluation results.
+- **Response validation:** Generated responses are checked for the expected structure, evidence references and policy citations. The deterministic evaluation remains authoritative.
+- **Backend API:** FastAPI exposes health-check and investigation endpoints.
+- **Dashboard:** Streamlit provides an interface for selecting tickets and reviewing investigation reports, evidence, policy checks and recommendations.
+- **Testing and retrieval evaluation:** Pytest covers the main application components, while a separate evaluation framework measures policy retrieval quality.
+- **Containerisation:** Docker Compose runs the API and dashboard as separate services.
 
 ## System architecture
 
 ![Caseflow AI System Architecture](docs/architecture.png)
 
-The system separates the dashboard, API, investigation engine, policy retrieval infrastructure and external LLM integration. Deterministic evaluation provides an authoritative policy outcome, while the LLM supports the generation of structured investigation reports.
+The application is split into a dashboard, API and investigation engine. The engine coordinates data retrieval, policy evaluation, semantic search and LLM generation. ChromaDB stores the policy embeddings, while Groq provides the external LLM inference.
+
+The deterministic evaluators run independently of the LLM. This means the system does not rely on generated text to decide whether a policy condition has been met.
 
 ## Application screenshots
 
-### Application dashboard
+### Dashboard
 
-The Streamlit dashboard provides the interface for selecting support tickets, reviewing investigation results, examining supporting evidence and policy references, and assessing recommendations.
+The Streamlit dashboard is the main interface for working with support tickets. Analysts can select an investigation and review its summary, evidence, policy references, evaluation results and recommendation.
 
 ![Caseflow AI Dashboard](screenshots/dashboard.png)
 
 ### Successful investigation — TKT-3002
 
-This example demonstrates an investigation where the applicable policy conditions are satisfied, with supporting evidence, policy references and a recommendation requiring human review.
+This case involves an annual subscription renewal where the required renewal notice was not recorded. The investigation identifies the applicable refund condition and the approval authority required before any refund can be issued.
 
 ![Successful investigation - 1](screenshots/successful-investigation.png)
 
@@ -86,7 +80,7 @@ This example demonstrates an investigation where the applicable policy condition
 
 ### Ineligible refund investigation — TKT-3005
 
-This example demonstrates how Caseflow AI identifies an unmet refund eligibility condition and produces a recommendation consistent with the applicable policy.
+This case shows how the system handles a refund request that does not meet the applicable policy conditions. The failed eligibility check is reflected in the investigation result and recommendation.
 
 ![Ineligible investigation - 1](screenshots/ineligible-investigation.png)
 
@@ -98,7 +92,7 @@ This example demonstrates how Caseflow AI identifies an unmet refund eligibility
 
 ### API documentation
 
-Caseflow AI exposes its investigation engine through a FastAPI backend. The API provides a health-check endpoint and a ticket investigation endpoint that returns structured recommendations, supporting evidence, policy evaluations and human-approval requirements.
+The FastAPI backend exposes a health-check endpoint and an investigation endpoint. The interactive documentation allows developers to inspect the available operations and test investigations using ticket IDs.
 
 ![API overview](screenshots/API-overview.png)
 
@@ -106,7 +100,9 @@ Caseflow AI exposes its investigation engine through a FastAPI backend. The API 
 
 ### API investigation response
 
-The API returns structured investigation results, including policy decisions, approval requirements and individual deterministic evaluation checks.
+The investigation endpoint returns structured JSON containing the ticket details, recommendation, supporting evidence, policy evaluation and required approval authority.
+
+The following example shows the actual response for TKT-3002, including the individual policy checks.
 
 ![Investigation API response](screenshots/API-investigation-response.png)
 
@@ -114,23 +110,28 @@ The API returns structured investigation results, including policy decisions, ap
 
 ## Testing and evaluation
 
-The project includes automated tests covering the API, investigation engine, data loading, policy evaluators, retrieval components, LLM client and response schemas.
+Automated tests cover the API, investigation engine, data loading, policy evaluators, retrieval components, LLM client and response schemas.
 
-Run the test suite:
+Run the test suite from the project root:
 
 ```bash
 python -m pytest -q
 ```
 
-The retrieval evaluation framework uses eight synthetic support tickets with manually annotated relevant policy references. Retrieval quality is assessed using Recall@K and Mean Reciprocal Rank (MRR).
+The retrieval evaluation framework uses eight synthetic support tickets with manually annotated relevant policy references. Retrieval performance is measured using:
 
-## Responsible AI
+- **Recall@K** – Measures how many relevant policy references appear in the top K retrieved results.
+- **Mean Reciprocal Rank (MRR)** – Measures how highly the first relevant result appears.
 
-An important design consideration is ensuring the system doesn't present assumptions as facts or make decisions it isn't authorised to make.
+This provides a way to assess retrieval quality separately from the final LLM-generated investigation.
 
-Deterministic evaluators establish policy outcomes for supported investigation types. The LLM generates supporting investigation content but cannot override those outcomes.
+## Policy evaluation and human review
 
-Recommendations should be grounded in available records and retrieved policies. Financial actions and security-related decisions remain subject to appropriate human review and approval.
+The system deliberately separates policy outcomes from LLM-generated recommendations.
+
+For the supported investigation types, deterministic evaluators establish whether the relevant conditions are satisfied. The LLM uses those results to produce an explanation, but does not have authority to change the evaluation.
+
+The system can identify when a case is eligible for human approval, but this does not mean a refund has been authorised or issued. Final financial decisions and actions remain subject to the appropriate human review.
 
 ## Running with Docker
 
@@ -146,7 +147,7 @@ git clone https://github.com/psaalasa/caseflow-ai.git
 cd caseflow-ai
 ```
 
-Create your environment file:
+Create an environment file:
 
 ```powershell
 Copy-Item .env.example .env
@@ -176,13 +177,13 @@ Start the application:
 docker compose up -d
 ```
 
-Access the application:
+The application is available at:
 
 - **Dashboard:** http://localhost:8501
 - **API documentation:** http://localhost:8000/docs
 - **API health check:** http://localhost:8000/health
 
-Stop the application:
+To stop the application:
 
 ```bash
 docker compose down
@@ -190,13 +191,13 @@ docker compose down
 
 ## Running locally without Docker
 
-Create and activate a virtual environment:
+Create a virtual environment:
 
 ```bash
 python -m venv .venv
 ```
 
-On Windows:
+Activate it on Windows:
 
 ```powershell
 .venv\Scripts\Activate.ps1
@@ -208,7 +209,9 @@ Install the dependencies:
 pip install -r requirements.txt
 ```
 
-Configure your `.env` file with your Groq API key, then initialise the policy vector store:
+Configure your `.env` file with your Groq API key.
+
+Initialise the policy vector store:
 
 ```bash
 python -m src.vector_store
@@ -220,7 +223,7 @@ Start the API:
 uvicorn app:app --reload
 ```
 
-In a separate terminal, start the dashboard:
+In a separate terminal, activate the virtual environment and start the dashboard:
 
 ```bash
 streamlit run dashboard.py
